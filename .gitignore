@@ -16,3 +16,5 @@
 .DS_Store
 *.iml
 .idea/
+/build/dex/
+/build/res.zip
