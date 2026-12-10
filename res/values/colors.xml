@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#000000</color>
+    <color name="surface">#1F1F1F</color>
+    <color name="surface2">#1A1A1A</color>
+    <color name="text">#FFFFFF</color>
+    <color name="text2">#B0B0B0</color>
+    <color name="accent">#5B78B8</color>
+    <color name="accent_text">#FFFFFF</color>
+    <color name="accent_soft">#2A3558</color>
+    <color name="divider">#2A2A2A</color>
+    <color name="debit">#FF8A80</color>
+    <color name="credit">#7BE0B4</color>
+    <color name="chip_off">#00000000</color>
+    <color name="bubble_in">#1B1B1B</color>
+    <color name="bubble_out">#2A3558</color>
+    <color name="avatar">#1E1B4B</color>
+    <color name="scrim">#88000000</color>
+    <!-- Messages screen specific -->
+    <color name="msg_glow">#593A2A5E</color>
+    <color name="chip_border">#3A3A3A</color>
+    <color name="chip_selected">#5B78B8</color>
+    <color name="chip_dot">#D96B6B</color>
+    <color name="timestamp_unread">#7C94E0</color>
+    <color name="timestamp_read">#9E9E9E</color>
+    <color name="nav_bg">#1F1F1F</color>
+    <color name="nav_inactive">#C8C8C8</color>
+    <color name="row_divider">#2A2A2A</color>
+    <!-- Conversation screen -->
+    <color name="conv_header">#1A1B2E</color>
+    <color name="conv_avatar">#1E4DA8</color>
+    <color name="conv_bubble_in">#222120</color>
+    <color name="conv_bubble_text">#FFFFFF</color>
+    <color name="conv_input">#222120</color>
+    <color name="conv_chip_border">#C5C7D8</color>
+    <color name="conv_otp_link">#7C94E0</color>
+    <color name="conv_sep">#B0B0B0</color>
+    <color name="conv_hint">#BDBDBD</color>
+</resources>

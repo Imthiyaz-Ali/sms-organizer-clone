@@ -1,0 +1,18 @@
+# Build outputs (intermediates)
+/build/gen/
+/build/obj/
+/build/classes/
+/build/*.jar
+/build/base.apk
+/build/app.unsigned.apk
+/build/app.aligned.apk
+/build/app.apk.idsig
+/build/*.idsig
+/build/aligned.apk
+# Keep the signed APK available for download
+!/build/app.apk
+
+# Local/OS
+.DS_Store
+*.iml
+.idea/
