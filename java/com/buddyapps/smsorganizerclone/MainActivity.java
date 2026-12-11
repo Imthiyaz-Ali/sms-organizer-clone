@@ -48,7 +48,6 @@ public class MainActivity extends Activity {
 
     private Store store;
     private Repo repo;
-
     private FrameLayout content;
     private LinearLayout navBar;
     private LinearLayout navMessages, navReminders, navFinance;
@@ -65,6 +64,7 @@ public class MainActivity extends Activity {
     private int category = Models.PERSONAL;
     private int reminderTab = 0;
     private boolean inSub = false;
+    private boolean startupTabDone = false;
 
     private int cBg, cSurface, cSurface2, cText, cText2, cAccent, cAccentText,
             cAccentSoft, cDivider, cDebit, cCredit, cChipOff, cBubbleIn, cBubbleOut, cAvatar,
@@ -277,9 +277,36 @@ public class MainActivity extends Activity {
                 if (!store.seeded()) {
                     store.setSeeded();
                 }
+                if (!startupTabDone) {
+                    startupTabDone = true;
+                    applyStartupTab(r);
+                }
                 render();
             });
         }).start();
+    }
+
+    /**
+     * On opening the app, pick the Messages folder from the newest received SMS:
+     * a saved contact opens Personal, a transaction opens Transactions; anything
+     * else keeps the tab and folder the user had open last.
+     */
+    private void applyStartupTab(Repo r) {
+        tab = store.lastTab();
+        category = store.lastCategory();
+        Models.Message latest = null;
+        for (Models.Message m : r.messages) {
+            if (m.sent) continue;
+            if (latest == null || m.date > latest.date) latest = m;
+        }
+        if (latest == null) return;
+        if (r.contactNames.containsKey(Util.last10(latest.address))) {
+            tab = 0;
+            category = Models.PERSONAL;
+        } else if (latest.category == Models.TRANSACTION) {
+            tab = 0;
+            category = Models.TRANSACTION;
+        }
     }
 
     // ---------- generic views ----------
@@ -549,7 +576,11 @@ public class MainActivity extends Activity {
             dlp.rightMargin = -Ui.dp(this, 2);
             chip.addView(dot, dlp);
 
-            chip.setOnClickListener(v -> { category = cat; showMessages(); });
+            chip.setOnClickListener(v -> {
+                category = cat;
+                store.setLastCategory(cat);
+                showMessages();
+            });
             chips.addView(chip);
         }
         hs.addView(chips);

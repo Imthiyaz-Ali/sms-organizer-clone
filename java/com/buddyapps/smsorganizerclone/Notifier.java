@@ -50,10 +50,17 @@ public class Notifier {
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(c, otp != null ? CH_OTP : CH_MESSAGES);
         else b = new Notification.Builder(c);
+        String text = Util.ellipsize(body, 120);
+        String big = body;
+        if (otp != null) {
+            // Show the code itself in the heads-up popup, not just the Copy OTP action.
+            text = "OTP: " + otp + "  ·  " + text;
+            big = "OTP: " + otp + "\n" + body;
+        }
         b.setSmallIcon(R.drawable.ic_chat)
                 .setContentTitle(sender)
-                .setContentText(Util.ellipsize(body, 120))
-                .setStyle(new Notification.BigTextStyle().bigText(body))
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(big))
                 .setWhen(when)
                 .setShowWhen(true)
                 .setAutoCancel(true)

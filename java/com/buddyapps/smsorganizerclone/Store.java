@@ -151,6 +151,14 @@ public class Store {
         sp.edit().putInt("last_tab", t).apply();
     }
 
+    public int lastCategory() {
+        return sp.getInt("last_category", Models.PERSONAL);
+    }
+
+    public void setLastCategory(int c) {
+        sp.edit().putInt("last_category", c).apply();
+    }
+
     // ---------- money manager ----------
 
     public double monthlyBudget() {

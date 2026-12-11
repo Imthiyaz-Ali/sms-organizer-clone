@@ -14,10 +14,13 @@ The app updates in place; settings and parsed data are kept.
 ## What it does
 
 - **Messages**: conversations grouped into Personal / Transactions / Promotions,
-  unread counts, search, archive/block, long-press actions.
+  unread counts, search, archive/block, long-press actions. On opening, the app
+  picks the folder from the newest received SMS: a saved contact opens Personal,
+  a transaction opens Transactions, and anything else keeps the last opened tab.
 - **OTP handling**: codes in incoming SMS are highlighted as a tappable link in the
-  conversation (tap to copy) and arrive as a heads-up notification with a
-  **Copy OTP** action. No OTP banner inside the chat.
+  conversation (tap to copy) and arrive as a heads-up notification that shows the
+  code itself (`OTP: 123456`) with a **Copy OTP** action. No OTP banner inside
+  the chat.
 - **Reminders**: bills, EMIs and card dues detected from SMS with due dates.
 - **Finance**: spends and credits parsed from bank/UPI SMS, monthly totals by
   category, account overview.
@@ -60,4 +63,4 @@ build/app.apk                signed APK (also attached to each release)
 
 ## Version
 
-Current: **1.16** (versionCode 18).
+Current: **1.17** (versionCode 19).
